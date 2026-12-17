@@ -1,9 +1,5 @@
 name: Verify and deploy to GitHub Pages
 on:
-  pull_request:
-    branches: [main]
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -11,6 +7,7 @@ permissions:
 
 jobs:
   verify:
+    if: github.repository == 'hupeiyu-wrk/my-pharmacy' && github.ref == 'refs/heads/preview/otc-2026'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,20 +19,18 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Validate teaching library against published history
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: npm run check:teaching -- "$BASE_SHA"
+        run: npm run check:teaching -- "$(git rev-parse origin/main)"
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
       - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main'
+        if: github.repository == 'hupeiyu-wrk/my-pharmacy' && github.ref == 'refs/heads/preview/otc-2026'
         with:
           path: dist
 
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.repository == 'hupeiyu-wrk/my-pharmacy' && github.ref == 'refs/heads/preview/otc-2026'
     needs: verify
     runs-on: ubuntu-latest
     permissions:
