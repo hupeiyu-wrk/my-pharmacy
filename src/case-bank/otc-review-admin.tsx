@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { reviewCases, verdictLabels, previewReviewScore, type Verdict, type ReviewCase } from './otc-review';
+import { reviewCases, verdictLabels, previewReviewScore, draftExplanation, type Verdict, type ReviewCase } from './otc-review';
 
 const themes = [...new Set(reviewCases.map((row) => row.theme))];
 
@@ -50,6 +50,9 @@ function ReviewCard({row}: {row: ReviewCase}) {
     <p><label><input type="checkbox" checked={safety} onChange={e=>setSafety(e.target.checked)}/> Medication Safety（20 分）：{row.safety}</label></p>
     <p><label><input type="checkbox" checked={counsel} onChange={e=>setCounsel(e.target.checked)}/> Patient Counseling（10 分）：{row.counsel}</label></p>
     <p role="status"><strong>{score ? `試算：${score.total} / 100（選藥 ${score.selection}、評估 ${score.assessment}、安全 ${score.safety}、衛教 ${score.counsel}）` : selected ? '此品項待核對，暫不產生分數。' : '請先選擇產品。'}</strong></p>
+    <h3>成績卡詳解草稿</h3>
+    <p>核准前僅供教師審查；核實內容後可複製至案例的「教師解析」欄位，正式發佈後學生才能在成績中閱讀。參考文獻行會轉為可點擊連結。</p>
+    <label>待審查詳解<textarea rows={10} readOnly value={draftExplanation(row)} style={{width:'100%'}} /></label>
     <h3>審查參考</h3><ul>{row.sources.map(([label,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{label}</a></li>)}</ul>
   </details>;
 }
