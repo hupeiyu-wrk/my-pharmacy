@@ -219,7 +219,7 @@ function Admin() {
                           onClick={() => {
                             if (
                               !confirm(
-                                `從本機草稿移除 ${med.genericName} 及其主題草稿引用？`,
+                                `從本機草稿移除 ${med.brand ? `${med.genericName}（${med.brand}）` : med.genericName} 及其主題草稿引用？`,
                               )
                             )
                               return;
@@ -295,6 +295,7 @@ function Admin() {
                         }
                       />
                       {m.genericName} · {m.strength}
+                      {m.brand ? ` · ${m.brand}` : ''}
                     </label>
                   </li>
                 ))}
@@ -307,6 +308,7 @@ function Admin() {
                   .map((m) => (
                     <li key={m.id}>
                       {m.genericName} · {m.strength}
+                      {m.brand ? ` · ${m.brand}` : ''}
                     </li>
                   ))}
               </ol>

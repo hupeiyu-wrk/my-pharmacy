@@ -2,7 +2,7 @@
 
 本批依七份 Word 與其中包裝圖片轉錄，未核實藥品現行許可證、分類、含量基準或醫療建議。所有 classification 留空；缺少含量以未提供標記。圖片使用原始教材對應圖並轉 WebP（保持比例），感冒藥盒展開圖保留。依使用者同意，Fluticasone 原 Word 50 mg 暫改包裝標示 50 mcg/spray。
 
-相同學名、含量和劑型依原網站規則不能重複進貨；替代商品圖片保留在此核對目錄。另兩項因劑型或圖片與成分疑義暫排除。不同教材間也會去重。正式合併前逐項核對原包裝與 Word，尤其複方各成分及每單位基準。
+不同商品名的相同學名、含量及劑型可以分別進貨，原先三個品牌已補回。相同四欄仍會去重（含不同教材間）。另兩項因劑型或圖片與成分疑義暫排除。正式合併前逐項核對原包裝與 Word，尤其複方各成分及每單位基準。
 
 ## AR2026 — Allergic Rhinitis
 
@@ -219,10 +219,10 @@
 - 劑型：tablet; 待核對
 - [主圖片](../../public/teaching/images/an2026-02-1-a1e669e09a.webp)
 
-### 3. 普拿疼速效 — 暫未納入進貨
+### 3. 普拿疼速效 — 進貨草稿
 - Acetaminophen — 500 mg
-- 劑型：tablet; 同學名／含量／劑型，另存品牌圖片；網站規則判定重複，保留核對資料
-- [主圖片](an2026-03-1-dfda513cc7.webp)
+- 劑型：tablet; 同學名／含量／劑型，不同商品名，分別進貨。
+- [主圖片](../../public/teaching/images/an2026-03-1-dfda513cc7.webp)
 
 ### 4. EVE Quick — 進貨草稿
 - Ibuprofen / Magnesium oxide / Allylisopropylacetylurea / Caffeine anhydrous — 150 mg / 100 mg / 60 mg / 80 mg
@@ -306,10 +306,10 @@
 - 劑型：granules; 每包 1 g 含 200 mg；圖文來源
 - [主圖片](../../public/teaching/images/cc2026-12-1-8f3ade03d0.webp) / [附圖](cc2026-12-2-98140bcebf.webp)
 
-### 13. 愛克痰 Actein — 暫未納入進貨
+### 13. 愛克痰 Actein — 進貨草稿
 - Acetylcysteine — 200 mg
-- 劑型：granules; 同學名／含量／劑型，另存品牌圖片；網站規則判定重複，保留核對資料
-- [主圖片](cc2026-13-1-7ca8b9169d.webp)
+- 劑型：granules; 同學名／含量／劑型，不同商品名，分別進貨。
+- [主圖片](../../public/teaching/images/cc2026-13-1-7ca8b9169d.webp)
 
 ### 14. Actein 發泡錠 — 進貨草稿
 - Acetylcysteine — 600 mg
@@ -375,10 +375,10 @@
 - 劑型：gel; 每 g 基準待核對
 - [主圖片](../../public/teaching/images/my2026-05-1-698e864c03.webp)
 
-### 6. 普拿疼肌立水性酸痛藥布 — 暫未納入進貨
+### 6. 普拿疼肌立水性酸痛藥布 — 進貨草稿
 - Diclofenac sodium — 60 mg/patch (12 g, 10 × 14 cm)
-- 劑型：transdermal-patch; 同學名／含量／劑型，另存品牌圖片；網站規則判定重複，保留核對資料
-- [主圖片](my2026-06-1-3453e3b3e9.webp)
+- 劑型：transdermal-patch; 同學名／含量／劑型，不同商品名，分別進貨。
+- [主圖片](../../public/teaching/images/my2026-06-1-3453e3b3e9.webp)
 
 ### 7. Flurbi Pap 40 — 進貨草稿
 - Flurbiprofen — 40 mg/patch (14 g, 10 × 14 cm)

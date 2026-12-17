@@ -189,7 +189,7 @@ function App() {
                         );
                         if (
                           confirm(
-                            `刪除 ${med.genericName}？將清空 ${references.length} 個格位${references.length ? '：' + references.join('、') : ''}。`,
+                            `刪除 ${med.brand ? `${med.genericName}（${med.brand}）` : med.genericName}？將清空 ${references.length} 個格位${references.length ? '：' + references.join('、') : ''}。`,
                           )
                         )
                           setGame(removeMedicine(game, med.id));
@@ -321,6 +321,7 @@ function BatchList({ batch }: { batch: ReturnType<typeof previewSupply> }) {
               {batch[key].map((m, i) => (
                 <li key={i}>
                   {m.genericName} · {m.strength} · {formLabel(m.dosageFormId)}
+                  {m.brand ? ` · ${m.brand}` : ''}
                 </li>
               ))}
             </ul>

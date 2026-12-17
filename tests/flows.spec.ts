@@ -504,3 +504,18 @@ test('學名與商品名搜尋、整格替換及丟棄', async ({ page }) => {
   ).toBeVisible();
   await expect(row('Beta Example')).toBeVisible();
 });
+
+test('同成分不同品牌可各自進貨，再次匯入均判斷為重複', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('button', { name: '我要管理藥品' }).click();
+  await page.getByRole('button', { name: /從已知的代碼進貨/ }).click();
+  await page.getByLabel('教材代碼').fill('AN2026');
+  await page.getByRole('button', { name: '預覽進貨' }).click();
+  await expect(page.getByText('新增 7 項')).toBeVisible();
+  await expect(page.getByText(/Acetaminophen · 500 mg · .*Tylenol Extra Strength/)).toBeVisible();
+  await expect(page.getByText(/Acetaminophen · 500 mg · .*普拿疼速效/)).toBeVisible();
+  await page.getByRole('button', { name: '確認進貨' }).click();
+  await expect(page.getByRole('heading', { name: '進貨完成' })).toBeVisible();
+  await page.getByRole('button', { name: '預覽進貨' }).click();
+  await expect(page.getByText('重複品項，不可加入 7 項').last()).toBeVisible();
+});

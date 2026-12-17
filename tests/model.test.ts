@@ -22,6 +22,7 @@ import {
   normalizeCode,
   validateIndex,
   validatePack,
+  uniqueForPublication,
 } from '../src/teaching';
 import { safeJson } from '../src/download';
 
@@ -44,7 +45,7 @@ describe('個人藥品與固定模型', () => {
       expect(() => upsert([], { ...tablet, [key]: ' ' })).toThrow();
     expect(upsert([], tablet)).toHaveLength(1);
   });
-  it('使用三欄正規化且不換算劑量', () => {
+  it('使用四欄正規化且不換算劑量', () => {
     const catalog = upsert([], tablet, 'x');
     expect(() =>
       upsert(catalog, {
@@ -69,6 +70,21 @@ describe('個人藥品與固定模型', () => {
         'ACTI',
       ),
     ).toHaveLength(1);
+  });
+  it('保留不同商品名，但拒絕同品牌重複與編輯碰撞', () => {
+    const a = { ...tablet, brand: 'Brand A' };
+    const b = { ...tablet, brand: 'Brand B' };
+    const first = upsert([], a, 'a');
+    const both = upsert(first, b, 'b');
+    expect(both.map((m) => m.brand)).toEqual(['Brand A', 'Brand B']);
+    expect(() => upsert(both, { ...a, brand: ' BRAND   A ' })).toThrow();
+    expect(() => upsert(both, a, 'b')).toThrow();
+    expect(upsert(both, { ...a, image: 'new.png' }, 'a')).toHaveLength(2);
+    expect(previewSupply(both, [a, b]).duplicates).toEqual([a, b]);
+    expect(previewSupply([], [{ ...tablet, brand: ' ' }, tablet]).duplicates)
+      .toEqual([tablet]);
+    expect(uniqueForPublication([a, b, { ...a, brand: 'brand a' }]))
+      .toEqual([a, b]);
   });
   it('核對所有固定劑型及映射順序與幾何尺寸', () => {
     const ordered =
@@ -96,10 +112,10 @@ describe('個人藥品與固定模型', () => {
     const catalog = upsert([], tablet, 'x');
     const second = { ...tablet, strength: '750 mg' };
     expect(
-      previewSupply(catalog, [tablet, second, { ...second, brand: 'Skipped' }]),
+      previewSupply(catalog, [tablet, second, { ...second, brand: 'Brand A' }, { ...second, brand: ' brand a  ' }]),
     ).toEqual({
-      fresh: [second],
-      duplicates: [tablet, { ...second, brand: 'Skipped' }],
+      fresh: [second, { ...second, brand: 'Brand A' }],
+      duplicates: [tablet, { ...second, brand: ' brand a  ' }],
     });
     expect(() =>
       previewSupply(catalog, [second, { ...tablet, strength: '' }]),

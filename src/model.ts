@@ -81,18 +81,23 @@ export const templateFor = (medicine: MedicineInput) =>
   medicine.template ??
   forms.find(([id]) => medicine.dosageFormId === id)?.[3] ??
   'box';
-export const identity = (medicine: MedicineInput) =>
-  JSON.stringify([
+const specification = (medicine: MedicineInput) => [
     medicine.genericName.trim().toLowerCase(),
     medicine.strength.replace(/\s/gu, '').toLowerCase(),
     medicine.dosageFormId,
-  ]);
+  ];
+
+// A brand is part of the product identity, but remains optional for unbranded items.
+const normalizedBrand = (brand?: string) =>
+  (brand ?? '').trim().replace(/\s+/gu, ' ').toLowerCase();
+export const identity = (medicine: MedicineInput) =>
+  JSON.stringify([...specification(medicine), normalizedBrand(medicine.brand)]);
 
 const paletteIds = Object.keys(palettes) as Palette[];
 export function paletteFor(medicine: MedicineInput): Palette {
   if (medicine.palette) return medicine.palette;
   let hash = 2166136261;
-  for (const char of identity(medicine))
+  for (const char of JSON.stringify(specification(medicine)))
     hash = Math.imul(hash ^ char.codePointAt(0)!, 16777619);
   return paletteIds[(hash >>> 0) % paletteIds.length];
 }
@@ -150,7 +155,7 @@ export function upsert(
 ) {
   validateMedicine(input);
   if (catalog.some((m) => m.id !== id && identity(m) === identity(input)))
-    throw new Error('已有相同學名、劑量及劑型的藥品。');
+    throw new Error('已有相同學名、劑量、劑型及商品名的藥品。');
   const item = { ...input, id };
   return catalog.some((m) => m.id === id)
     ? catalog.map((m) => (m.id === id ? item : m))

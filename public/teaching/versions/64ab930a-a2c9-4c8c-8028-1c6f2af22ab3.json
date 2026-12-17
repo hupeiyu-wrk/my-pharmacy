@@ -185,6 +185,21 @@
     },
     {
       "genericName": "Acetylcysteine",
+      "strength": "200 mg",
+      "dosageFormId": "granules",
+      "brand": "愛克痰 Actein",
+      "template": "box",
+      "classification": null,
+      "crop": {
+        "mode": "contain",
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "image": "images/cc2026-13-1-7ca8b9169d.webp"
+    },
+    {
+      "genericName": "Acetylcysteine",
       "strength": "600 mg",
       "dosageFormId": "tablet",
       "brand": "Actein 發泡錠",

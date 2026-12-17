@@ -118,13 +118,14 @@ export function Pharmacy({ game, editing }: { game: Game; editing?: Editing }) {
           />
           {rack && (
             <ul className="slot-list" aria-label="格位資訊">
-              {slots.map((_, i) => (
-                <li key={i}>
-                  {i + 1} ·{' '}
-                  {game.catalog.find((m) => m.id === rack.items[i])
-                    ?.genericName ?? '空'}
-                </li>
-              ))}
+              {slots.map((_, i) => {
+                const item = game.catalog.find((m) => m.id === rack.items[i]);
+                return (
+                  <li key={i}>
+                    {i + 1} · {item?.brand || item?.genericName || '空'}
+                  </li>
+                );
+              })}
             </ul>
           )}
         </div>
@@ -206,6 +207,7 @@ export function Pharmacy({ game, editing }: { game: Game; editing?: Editing }) {
                       <strong>
                         {medicineToPlace.genericName} ·{' '}
                         {medicineToPlace.strength}
+                        {medicineToPlace.brand ? ` · ${medicineToPlace.brand}` : ''}
                       </strong>
                       。請點選 3D 藥架空格。
                     </>
