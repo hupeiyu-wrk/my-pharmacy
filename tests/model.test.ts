@@ -3,6 +3,10 @@ import {
   addRack,
   forms,
   initialGame,
+  importSupply,
+  filterCatalog,
+  supplyCodes,
+  manualSupply,
   nameRack,
   packages,
   place,
@@ -85,6 +89,25 @@ describe('個人藥品與固定模型', () => {
       .toEqual([tablet]);
     expect(uniqueForPublication([a, b, { ...a, brand: 'brand a' }]))
       .toEqual([a, b]);
+  });
+  it('進貨代碼與分類交集、重複進貨及編輯保留來源', () => {
+    const otc = { ...tablet, classification: 'OTC' as const };
+    const rx = { ...tablet, brand: 'RX brand', classification: 'RX' as const };
+    const unknown = { ...tablet, brand: 'Unknown brand', classification: null };
+    const first = importSupply([], [otc, unknown], 'AR2026');
+    const second = importSupply(first.catalog, [otc, rx], 'GI2026');
+    const catalog = upsert(second.catalog, { ...tablet, brand: 'Manual' });
+    expect(second.duplicates).toEqual([otc]);
+    expect(supplyCodes(catalog)).toEqual(['AR2026', 'GI2026']);
+    expect(filterCatalog(catalog, '', 'OTC', 'AR2026')).toHaveLength(1);
+    expect(filterCatalog(catalog, '', 'OTC', 'GI2026')).toHaveLength(0);
+    expect(filterCatalog(catalog, 'brand', '未分類', 'AR2026')).toHaveLength(1);
+    expect(filterCatalog(catalog, '', 'RX', 'GI2026')).toHaveLength(1);
+    expect(filterCatalog(catalog, '', '全部', manualSupply)).toHaveLength(1);
+    expect(filterCatalog(catalog, '', '未分類')).toHaveLength(2);
+    const edited = upsert(catalog, { ...otc, brand: 'Edited' }, catalog[0].id);
+    expect(edited[0].supplyCode).toBe('AR2026');
+    expect(filterCatalog(edited, '', '全部', 'AR2026')).toHaveLength(2);
   });
   it('核對所有固定劑型及映射順序與幾何尺寸', () => {
     const ordered =

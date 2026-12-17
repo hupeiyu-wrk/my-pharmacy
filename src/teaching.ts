@@ -166,7 +166,7 @@ export async function loadPack(raw: string, signal: AbortSignal) {
     })),
   );
   signal.throwIfAborted();
-  return { ...pack, medicines };
+  return { ...pack, medicines, code };
 }
 
 export const uniqueForPublication = <T extends MedicineInput>(items: T[]) =>

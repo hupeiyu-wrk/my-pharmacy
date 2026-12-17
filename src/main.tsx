@@ -5,6 +5,7 @@ import {
   initialGame,
   formLabel,
   previewSupply,
+  importSupply,
   removeMedicine,
   upsert,
   type Medicine,
@@ -29,7 +30,7 @@ function App() {
   const [page, setPage] = useState<Page>('home');
   const [game, setGame] = useState(initialGame);
   const [edit, setEdit] = useState<Medicine>();
-  const [pack, setPack] = useState<TeachingPack>();
+  const [pack, setPack] = useState<TeachingPack & { code: string }>();
   const [result, setResult] = useState<ReturnType<typeof previewSupply>>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -169,7 +170,7 @@ function App() {
               />
             )}
             {page === 'catalog' && (
-              <MedicineList catalog={game.catalog}>
+              <MedicineList catalog={game.catalog} managementFilters>
                 {(med) => (
                   <div className="actions">
                     <button
@@ -251,17 +252,12 @@ function App() {
                         className="primary"
                         onClick={() => {
                           try {
-                            const next = previewSupply(
+                            const next = importSupply(
                               game.catalog,
                               pack.medicines,
+                              pack.code,
                             );
-                            setGame({
-                              ...game,
-                              catalog: next.fresh.reduce(
-                                (catalog, input) => upsert(catalog, input),
-                                game.catalog,
-                              ),
-                            });
+                            setGame({ ...game, catalog: next.catalog });
                             setPack(undefined);
                             setResult(next);
                           } catch (err) {

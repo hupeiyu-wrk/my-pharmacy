@@ -628,3 +628,14 @@ fieldset {
     padding-inline: 0.55rem;
   }
 }
+
+/* 管理清單：分類與進貨來源篩選 */
+.catalog-controls {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 0.9rem;
+  margin-bottom: 0.6rem;
+}
+.catalog-controls .picker-count { margin-bottom: 0; }
+.medicine-list .supply-label { color: var(--muted); }
