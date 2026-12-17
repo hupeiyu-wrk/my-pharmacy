@@ -122,7 +122,8 @@ export function Pharmacy({ game, editing }: { game: Game; editing?: Editing }) {
                 const item = game.catalog.find((m) => m.id === rack.items[i]);
                 return (
                   <li key={i}>
-                    {i + 1} · {item?.brand || item?.genericName || '空'}
+                    {i + 1} · {item?.genericName ?? '空'}
+                    {item?.brand ? `（${item.brand}）` : ''}
                   </li>
                 );
               })}

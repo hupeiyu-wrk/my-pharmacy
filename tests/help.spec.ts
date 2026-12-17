@@ -250,7 +250,7 @@ test('手機的大量藥品清單可獨立捲動，篩選和搜尋在上架後�
     await expect(page.getByText(/已選取 測試品項 01/)).toBeVisible();
     await selectFirst3DSlot(page, true);
     await expect(
-      page.locator('.slot-list').getByText('1 · 測試品項 01'),
+      page.locator('.slot-list').getByText('1 · 測試品項 01（Inventory）', { exact: true }),
     ).toBeVisible();
     await expect(search).toHaveValue('inventory');
     await expect(rx).toHaveAttribute('aria-pressed', 'true');
