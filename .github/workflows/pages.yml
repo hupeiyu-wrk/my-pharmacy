@@ -24,7 +24,11 @@ jobs:
       - name: Validate teaching library against published history
         run: npm run check:teaching -- "$(git rev-parse origin/main)"
       - run: npm test
-      - run: npm run build
+      - name: Build isolated preview with local-only admin
+        env:
+          # Allow browser-local drafts on this fork only, with no Google resources.
+          VITE_E2E_LEGACY_ADMIN: "true"
+        run: npm run build
       - name: Reject production Google configuration
         run: test ! -e dist/my-pharmacy-config.json
       - run: npx playwright install --with-deps chromium
