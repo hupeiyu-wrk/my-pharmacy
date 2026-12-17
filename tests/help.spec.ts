@@ -58,7 +58,7 @@ test('首頁桌面及手機依序顯示管理和藥局入口，維持正確導�
     });
     await phone.getByRole('button', { name: destinations[1] }).tap();
     await expect(
-      phone.getByRole('heading', { name: '我的 3D 藥局' }),
+      phone.getByRole('heading', { name: '我的 C-05 3D 藥局' }),
     ).toBeVisible();
     await phone.getByRole('button', { name: '遊戲說明' }).tap();
     await expect(
@@ -250,7 +250,7 @@ test('手機的大量藥品清單可獨立捲動，篩選和搜尋在上架後�
     await expect(page.getByText(/已選取 測試品項 01/)).toBeVisible();
     await selectFirst3DSlot(page, true);
     await expect(
-      page.locator('.slot-list').getByText('1 · 測試品項 01（Inventory）', { exact: true }),
+      page.locator('.slot-list').getByText('1 · 測試品項 01'),
     ).toBeVisible();
     await expect(search).toHaveValue('inventory');
     await expect(rx).toHaveAttribute('aria-pressed', 'true');

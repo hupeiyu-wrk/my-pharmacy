@@ -19,7 +19,7 @@ async function fillMedicine(page: Page, name: string, strength = '500 mg') {
   await page.getByLabel(/^劑型/).selectOption('tablet');
 }
 
-test('首頁、個人藥品、七架、格位、離線成果與重置', async ({
+test('首頁、個人藥品、八架、格位、離線成果與重置', async ({
   page,
   browser,
 }, info) => {
@@ -47,10 +47,10 @@ test('首頁、個人藥品、七架、格位、離線成果與重置', async ({
     page.getByRole('button', { name: 'OTC-01', exact: true }),
   ).toBeVisible();
   await page.screenshot({ path: info.outputPath('03-pharmacy.png') });
-  for (const id of ['OTC-03', 'OTC-04', 'OTC-05', 'RX-01', 'RX-02'])
+  for (const id of ['OTC-03', 'OTC-04', 'OTC-05', 'RX-01', 'RX-02', 'RX-03'])
     await page.getByRole('button', { name: `＋ ${id}`, exact: true }).click();
-  await expect(page.locator('.position-list button')).toHaveCount(7);
-  await page.screenshot({ path: info.outputPath('04-seven-racks.png') });
+  await expect(page.locator('.position-list button')).toHaveCount(8);
+  await page.screenshot({ path: info.outputPath('04-eight-racks.png') });
   await page.getByRole('button', { name: 'OTC-01', exact: true }).click();
   await page.getByRole('button', { name: '開啟 OTC-01 藥架' }).click();
   await page.getByLabel('藥架名稱').fill('教學架');
@@ -66,7 +66,7 @@ test('首頁、個人藥品、七架、格位、離線成果與重置', async ({
     page.getByRole('heading', { name: 'Sample </script> A' }),
   ).toBeVisible();
   await page.screenshot({ path: info.outputPath('05-shelf.png') });
-  await page.getByRole('button', { name: '返回總覽' }).click();
+  await page.getByRole('button', { name: '返回藥局總覽' }).click();
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: '下載 HTML 成果' }).click();
   const path = info.outputPath('share.html');
@@ -128,6 +128,7 @@ test('管理草稿、發布 ZIP、進貨與隔離', async ({ page }, info) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('./admin/');
+  await page.getByRole('link', { name: '藥品教案', exact: true }).click();
   await page.getByRole('button', { name: '新增教材藥品' }).click();
   await fillMedicine(page, 'Training Sample', '10 mg');
   await page.getByLabel('正面包裝圖片').setInputFiles({
@@ -174,6 +175,11 @@ test('管理草稿、發布 ZIP、進貨與隔離', async ({ page }, info) => {
     strFromU8(zip[`public/teaching/${index.codes.OI01AB.manifest}`]),
   );
   expect(published.medicines[0].palette).toBe('slate');
+  const paths = page.getByRole('region', { name: '本次發布包的 GitHub 路徑' });
+  await expect(paths.getByText('public/teaching/index.json')).toBeVisible();
+  await expect(paths.getByText(`public/teaching/${index.codes.OI01AB.manifest}`)).toBeVisible();
+  await page.getByText('如何在 GitHub 網頁上傳教材', { exact: true }).click();
+  await expect(page.getByText('public/teaching/public/teaching/', { exact: true })).toBeVisible();
   let active = true;
   await page.route('**/teaching/**', (route) => {
     const path =
@@ -209,6 +215,7 @@ test('管理草稿、發布 ZIP、進貨與隔離', async ({ page }, info) => {
   await page.getByRole('button', { name: '我要管理藥品' }).click();
   await expect(page.getByText('目前有 0 種藥品')).toBeVisible();
   await page.goto('./admin/');
+  await page.getByRole('link', { name: '藥品教案', exact: true }).click();
   await expect(
     page.getByText('Training Sample', { exact: true }),
   ).toBeVisible();
@@ -400,7 +407,7 @@ test('圖片尺寸、格式、裁切及無效內容', async ({ page }, info) => 
   await page.getByRole('button', { name: '開啟 OTC-01 藥架' }).click();
   await page.getByRole('button', { name: '選擇', exact: true }).click();
   await selectFirst3DSlot(page);
-  await page.getByRole('button', { name: '返回總覽' }).click();
+  await page.getByRole('button', { name: '返回藥局總覽' }).click();
   const downloading = page.waitForEvent('download');
   await page.getByRole('button', { name: '下載 HTML 成果' }).click();
   const download = await downloading;

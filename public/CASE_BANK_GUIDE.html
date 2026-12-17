@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Pharmacy v25｜題庫管理教師手冊</title>
+<style>
+:root{color-scheme:light;font-family:"Noto Sans CJK TC","Microsoft JhengHei",sans-serif;color:#163b2c;background:#f0f6f2}
+body{margin:0}main{max-width:56rem;margin:auto;padding:2rem 1.3rem}header,section{background:#fff;border:1px solid #c6dcd0;border-radius:1rem;padding:1.2rem 1.35rem;margin-bottom:1rem}
+header{border-top:.6rem solid #246447}h1,h2{line-height:1.25}h1{font-size:2rem}h2{font-size:1.35rem}p,li,td{line-height:1.6}a{color:#176245}
+nav{display:flex;flex-wrap:wrap;gap:.7rem}nav a{border:1px solid #c6dcd0;border-radius:.5rem;padding:.35rem .65rem}figure{margin:.75rem 0 0}figure img{max-width:100%;border:1px solid #c6dcd0;border-radius:.45rem}figcaption{font-size:.82rem;color:#486354}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #c6dcd0;padding:.5rem;text-align:left;vertical-align:top}code{overflow-wrap:anywhere}
+@page{size:A4;margin:14mm}
+@media print{body{background:white}main{padding:0;max-width:none}header,section{padding:5mm;margin:0 0 4mm;border-radius:0}h1{font-size:24pt}h2{font-size:15pt}body{font-size:10pt}figure{break-inside:avoid}h2{break-after:avoid-page}section:has(figure){break-inside:avoid}figure img{max-height:91mm;object-fit:contain}a{text-decoration:underline}}
+</style>
+</head>
+<body><main>
+<header>
+<h1>My Pharmacy v25 題庫管理教師手冊</h1>
+<p>Phase 2 · 新增案例、網頁組卷與送審</p>
+<p>在同一台裝置的同一個瀏覽器中繼續編輯。案例與評量草稿會保存在本機。經維護者核准並更新網站後，其他裝置才讀得到正式資料。</p>
+<nav aria-label="手冊目錄"><a href="#cases">1 新增案例</a><a href="#import">2 Excel 匯入</a><a href="#publish">3 發布案例</a><a href="#assessment">4 網頁組卷</a><a href="#verify">5 驗證及上線</a></nav>
+</header>
+<section id="cases">
+<h2>1. 在網頁新增或修訂案例</h2>
+<ol>
+<li>在<a href="./admin/">教師管理端</a>開啟「案例題庫管理」，按「新增案例」。填案例 ID、題目、教師解析及答案，然後按「儲存案例」。此時可先略過藥架配置。</li>
+<li>搜尋案例 ID，選「編輯案例」修改最新版。按「歷史版本」可展開舊版內容、答案及使用該版的正式評量。要沿用舊版時，選「複製為最新草稿」。</li>
+</ol>
+<figure><img src="case-bank-guide/phase2-cases.png" alt="案例清單及歷史版本"><figcaption>圖 1　案例題庫與歷史版本。畫面使用驗收測試案例。</figcaption></figure>
+</section>
+<section id="import">
+<h2>2. 用兩表 Excel 新增或更新案例</h2>
+<ol start="3">
+<li>下載<a href="templates/新增案例模板.xlsx">兩表案例 Excel</a>。保留「01_案例編輯」與「02_藥品資料」的欄名。RX 的多個正確藥品 ID 用半形分號分隔，例如 <code>MED001; MED002</code>。OTC 的 RX 欄留白。</li>
+<li>開啟「Excel 匯入」，選檔並按「驗證並預覽」。相同案例 ID 會顯示更新或略過。確認案例與藥品差異後按「確認匯入」。</li>
+<li>找不到分類時，記下工作表、列號、欄位及 ID，前往「分類字典管理」。教師確認分類後，可回到「Excel 匯入」重驗同一檔案。本機字典草稿需核准才可隨發布包送審。</li>
+</ol>
+<figure><img src="case-bank-guide/phase2-import.png" alt="兩表 Excel 匯入預覽"><figcaption>圖 2　驗證後顯示案例及匯入結果。</figcaption></figure>
+</section>
+<section id="publish">
+<h2>3. 單獨送審案例</h2>
+<ol start="6">
+<li>在「案例與評量發布」勾選已完成教師審核的案例，按「檢查並產生案例發布包」。將 ZIP 交給網站維護者。</li>
+<li>看到「發布包已匯出，但尚未正式發布」時，等待維護者通知。網站更新後，在另一個瀏覽器開啟正式管理端，搜尋案例 ID 並確認最新版標示「已正式發布」。</li>
+</ol>
+<figure><img src="case-bank-guide/phase2-publish.png" alt="獨立案例發布畫面"><figcaption>圖 3　選取案例並下載獨立發布包。</figcaption></figure>
+</section>
+<section id="assessment">
+<h2>4. 網頁組卷與格位 Excel</h2>
+<ol start="8">
+<li>開啟「評量管理與組卷」，點「新增空白評量」。填名稱及六位英數混合代碼，勾選案例後用「上移」及「下移」排序。</li>
+<li>按「下載空白格位模板」，或<a href="templates/藥局格位模板.xlsx">下載格位 Excel</a>。填與畫面相同的教師代碼和版本 ID，再填藥架、格位、藥品 ID 與是否可選。</li>
+<li>在「格位 Excel」選檔，選整組取代或只新增空白格位。先預覽差異，再按「確認套用格位」。已占用格位可改選其他空格，或在確認差異後整組取代。</li>
+</ol>
+<figure><img src="case-bank-guide/phase2-assessment.png" alt="網頁組卷、格位與答案檢查"><figcaption>圖 4　組卷、配置與驗證。</figcaption></figure>
+</section>
+<section id="verify">
+<h2>5. 完成驗證及確認上線</h2>
+<ol start="11">
+<li>按「檢查評量」。如果 RX 指出缺藥，將缺少的藥品放入可選格位。OTC 若缺乏符合需求與安全條件的組合，請核對適應症、過敏、懷孕狀態與格位。替換案例或改動配置後，重新檢查。</li>
+<li>確認題序、格位與教師代碼後按「檢查並匯出」，將評量 ZIP 交給維護者。正式評量使用發布當時的案例與藥局配置。</li>
+<li>維護者通知上線後，開啟<a href="./">正式學生網站</a>，輸入「教師指定藥局」代碼，確認可載入並開始評量。</li>
+</ol>
+</section>
+</main></body></html>

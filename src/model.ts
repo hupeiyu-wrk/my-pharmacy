@@ -71,7 +71,7 @@ export interface MedicineInput {
 }
 export interface Medicine extends MedicineInput {
   id: string;
-  /** 教材進貨時的代碼；自行進貨沒有此欄位。 */
+  /** 教材進貨來源，僅在本次個人藥局使用。 */
   supplyCode?: string;
 }
 
@@ -83,23 +83,22 @@ export const templateFor = (medicine: MedicineInput) =>
   medicine.template ??
   forms.find(([id]) => medicine.dosageFormId === id)?.[3] ??
   'box';
-const specification = (medicine: MedicineInput) => [
+export const identity = (medicine: MedicineInput) =>
+  JSON.stringify([
     medicine.genericName.trim().toLowerCase(),
     medicine.strength.replace(/\s/gu, '').toLowerCase(),
     medicine.dosageFormId,
-  ];
+  ]);
 
-// A brand is part of the product identity, but remains optional for unbranded items.
-const normalizedBrand = (brand?: string) =>
-  (brand ?? '').trim().replace(/\s+/gu, ' ').toLowerCase();
-export const identity = (medicine: MedicineInput) =>
-  JSON.stringify([...specification(medicine), normalizedBrand(medicine.brand)]);
+// Inventory products distinguish brands; simulation scoring retains the upstream three-field identity.
+export const productIdentity = (medicine: MedicineInput) =>
+  JSON.stringify([identity(medicine), (medicine.brand ?? '').trim().replace(/\s+/gu, ' ').toLowerCase()]);
 
 const paletteIds = Object.keys(palettes) as Palette[];
 export function paletteFor(medicine: MedicineInput): Palette {
   if (medicine.palette) return medicine.palette;
   let hash = 2166136261;
-  for (const char of JSON.stringify(specification(medicine)))
+  for (const char of identity(medicine))
     hash = Math.imul(hash ^ char.codePointAt(0)!, 16777619);
   return paletteIds[(hash >>> 0) % paletteIds.length];
 }
@@ -157,7 +156,7 @@ export function upsert(
   supplyCode?: string,
 ) {
   validateMedicine(input);
-  if (catalog.some((m) => m.id !== id && identity(m) === identity(input)))
+  if (catalog.some((m) => m.id !== id && productIdentity(m) === productIdentity(input)))
     throw new Error('已有相同學名、劑量、劑型及商品名的藥品。');
   const existing = catalog.find((m) => m.id === id);
   const origin = existing ? existing.supplyCode : supplyCode;
@@ -174,12 +173,12 @@ export function previewSupply<T extends MedicineInput>(
   catalog: Medicine[],
   batch: T[],
 ) {
-  const seen = new Set(catalog.map(identity));
+  const seen = new Set(catalog.map(productIdentity));
   const fresh: T[] = [];
   const duplicates: T[] = [];
   for (const input of batch) {
     validateMedicine(input);
-    const key = identity(input);
+    const key = productIdentity(input);
     (seen.has(key) ? duplicates : fresh).push(input);
     seen.add(key);
   }
@@ -234,8 +233,8 @@ export const positions = [
   { id: 'RX-01', zone: 'RX', x: 3.2, z: 6.55, degrees: 180 },
   { id: 'RX-02', zone: 'RX', x: 5.6, z: 6.55, degrees: 180 },
 ] as const;
-export type Position = (typeof positions)[number];
-export type RackId = Position['id'];
+export type RackId = (typeof positions)[number]['id'] | 'RX-03';
+export type Position = { id: RackId; zone: Zone; x: number; z: number; degrees: number };
 
 export const shelf = {
   width: 1.2,
@@ -270,18 +269,21 @@ export interface Rack {
   items: Record<number, string>;
 }
 export interface Game {
+  layout?: 'legacy' | 'c05';
   catalog: Medicine[];
   racks: Rack[];
 }
 export const emptyRack = (id: RackId): Rack => ({ id, name: '', items: {} });
 export const initialGame = (): Game => ({
+  layout: 'c05',
   catalog: [],
   racks: [emptyRack('OTC-01'), emptyRack('OTC-02')],
 });
 
 export function addRack(game: Game, id: RackId): Game {
   if (
-    !positions.some((position) => position.id === id) ||
+    (!positions.some((position) => position.id === id) &&
+      !(game.layout === 'c05' && id === 'RX-03')) ||
     game.racks.some((rack) => rack.id === id)
   )
     return game;
@@ -334,6 +336,7 @@ export function place(
 }
 export function removeMedicine(game: Game, id: string): Game {
   return {
+    ...game,
     catalog: game.catalog.filter((m) => m.id !== id),
     racks: game.racks.map((rack) => ({
       ...rack,
@@ -353,9 +356,11 @@ export function placementNotice(
 }
 
 export function snapshot(game: Game): Game {
-  const ids = new Set(game.racks.flatMap((rack) => Object.values(rack.items)));
+  const { racks } = game;
+  const ids = new Set(racks.flatMap((rack) => Object.values(rack.items)));
   return {
-    racks: game.racks,
+    ...(game.layout === 'c05' ? { layout: 'c05' as const } : {}),
+    racks,
     catalog: game.catalog
       .filter((m) => ids.has(m.id))
       .map((m) => ({

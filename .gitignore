@@ -159,3 +159,6 @@ vite.config.ts.timestamp-*
 /public/viewer-template.html
 /playwright-report/
 /test-results/
+
+# Isolated preview must not commit live Google configuration
+/public/my-pharmacy-config.json

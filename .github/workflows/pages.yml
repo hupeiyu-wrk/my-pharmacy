@@ -18,10 +18,15 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Require isolated static configuration
+        run: test ! -e public/my-pharmacy-config.json
+      - run: python3 -m pip install openpyxl==3.1.5
       - name: Validate teaching library against published history
         run: npm run check:teaching -- "$(git rev-parse origin/main)"
       - run: npm test
       - run: npm run build
+      - name: Reject production Google configuration
+        run: test ! -e dist/my-pharmacy-config.json
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
       - uses: actions/upload-pages-artifact@v3

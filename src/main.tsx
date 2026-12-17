@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MedicineForm, MedicineList, errorText } from './forms';
 import {
@@ -14,9 +14,13 @@ import { loadPack, type TeachingPack } from './teaching';
 import { GameHelp } from './game-help';
 import { Pharmacy } from './pharmacy';
 import { exportShare } from './share';
+import { PersonalStart, TeacherStart } from './operation/entry';
+import { Operation } from './operation/operation';
+import type { OperationRun } from './operation/run';
+import './operation/style.css';
 import './style.css';
 
-type Page = 'home' | 'management' | 'add' | 'catalog' | 'code' | 'scene';
+type Page = 'home' | 'management' | 'add' | 'catalog' | 'code' | 'scene' | 'personal-start' | 'teacher-start' | 'operation';
 const titles = {
   home: '',
   management: '管理藥品',
@@ -24,11 +28,21 @@ const titles = {
   catalog: '管理藥品清單',
   code: '從已知的代碼進貨',
   scene: '',
+  'personal-start': '',
+  'teacher-start': '',
+  operation: '',
 };
 
 function App() {
-  const [page, setPage] = useState<Page>('home');
+  const sharedTeachingCode = new URLSearchParams(location.search).get('teaching') ?? '';
+  const sharedAssessmentCode = new URLSearchParams(location.search).get('assessment') ?? '';
+  const [page, setPage] = useState<Page>(sharedTeachingCode ? 'code' : sharedAssessmentCode ? 'teacher-start' : 'home');
   const [game, setGame] = useState(initialGame);
+  const [operation, setOperation] = useState<OperationRun>();
+  const startOperation = useCallback((run: OperationRun) => {
+    setOperation(run);
+    setPage('operation');
+  }, []);
   const [edit, setEdit] = useState<Medicine>();
   const [pack, setPack] = useState<TeachingPack & { code: string }>();
   const [result, setResult] = useState<ReturnType<typeof previewSupply>>();
@@ -36,6 +50,20 @@ function App() {
   const [error, setError] = useState('');
   const pending = useRef<AbortController | null>(null);
   useEffect(() => () => pending.current?.abort(), []);
+  useEffect(() => {
+    if (!sharedTeachingCode || page !== 'code' || pending.current) return;
+    const controller = new AbortController();
+    pending.current = controller;
+    setBusy(true);
+    loadPack(sharedTeachingCode, controller.signal).then((next) => {
+      if (pending.current === controller) setPack(next);
+    }).catch((err: unknown) => {
+      if (pending.current === controller) setError(errorText(err));
+    }).finally(() => {
+      if (pending.current === controller) { pending.current = null; setBusy(false); }
+    });
+    return () => controller.abort();
+  }, [page, sharedTeachingCode]);
 
   function cancelRequest() {
     pending.current?.abort();
@@ -44,6 +72,7 @@ function App() {
     setPack(undefined);
   }
   function navigate(destination: Page) {
+    setOperation(undefined);
     cancelRequest();
     setError('');
     setResult(undefined);
@@ -61,6 +90,8 @@ function App() {
           <span className="brand">
             <b>+</b> 我的藥局 <small>My Pharmacy</small>
           </span>
+        ) : page === 'operation' ? (
+          <span className="brand">My Pharmacy</span>
         ) : (
           <button className="home-back" onClick={() => navigate('home')}>
             <span aria-hidden="true">←</span> 返回首頁
@@ -123,6 +154,7 @@ function App() {
                   進入我的藥局 <span aria-hidden="true">↗</span>
                 </button>
               </div>
+              <button onClick={() => navigate('teacher-start')}>教師指定藥局</button>
             </div>
             <figure className="cover">
               <img
@@ -133,7 +165,7 @@ function App() {
           </section>
         ) : (
           <>
-            {page !== 'scene' && (
+            {!['scene', 'personal-start', 'teacher-start', 'operation'].includes(page) && (
               <button
                 className="back"
                 onClick={() =>
@@ -237,6 +269,7 @@ function App() {
                       required
                       autoComplete="off"
                       spellCheck={false}
+                      defaultValue={sharedTeachingCode}
                     />
                   </label>
                   <button className="primary" disabled={busy}>
@@ -252,11 +285,7 @@ function App() {
                         className="primary"
                         onClick={() => {
                           try {
-                            const next = importSupply(
-                              game.catalog,
-                              pack.medicines,
-                              pack.code,
-                            );
+                            const next = importSupply(game.catalog, pack.medicines, pack.code);
                             setGame({ ...game, catalog: next.catalog });
                             setPack(undefined);
                             setResult(next);
@@ -284,9 +313,15 @@ function App() {
                 )}
               </div>
             )}
+            {page === 'personal-start' && <PersonalStart game={game} onStart={startOperation} onBack={() => navigate('scene')} />}
+            {page === 'teacher-start' && <TeacherStart onStart={startOperation} initialCode={sharedAssessmentCode} />}
+            {page === 'operation' && operation && <Operation initial={operation}
+              onExit={() => navigate(operation.mode === 'personal' ? 'scene' : 'home')}
+              onRestart={operation.mode === 'teacher' ? () => navigate('teacher-start') : undefined} />}
             {page === 'scene' && (
               <Pharmacy
                 game={game}
+                onStartOperation={() => navigate('personal-start')}
                 editing={{
                   setGame,
                   onShare: () => exportShare(game),

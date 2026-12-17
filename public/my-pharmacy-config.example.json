@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "environment": "test",
+  "googleProjectNumber": "123456789012",
+  "oauthClientId": "REPLACE.apps.googleusercontent.com",
+  "apiKey": "REPLACE_WITH_RESTRICTED_BROWSER_KEY",
+  "privateSpreadsheetId": "",
+  "publicSpreadsheetId": "",
+  "imageFolderId": "",
+  "backupFolderId": "",
+  "teacherAllowlist": ["teacher@example.edu"]
+}

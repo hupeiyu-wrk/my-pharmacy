@@ -40,6 +40,10 @@
     "MY2026": {
       "active": true,
       "manifest": "versions/6878be25-8cdf-41d0-b039-4c4246142a97.json"
+    },
+    "TEST66": {
+      "active": true,
+      "manifest": "versions/bf04492b-8785-4e0c-b0ac-aa523c0113b9.json"
     }
   }
 }
