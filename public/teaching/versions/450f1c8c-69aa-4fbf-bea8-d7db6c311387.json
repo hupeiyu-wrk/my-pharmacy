@@ -9,7 +9,7 @@
       "dosageFormId": "enteric-coated-tablet",
       "brand": "倍加麗便秘藥",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -24,7 +24,7 @@
       "dosageFormId": "oral-suspension",
       "brand": "適胃康",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -39,7 +39,7 @@
       "dosageFormId": "tablet",
       "brand": "固胃皆樂",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -54,7 +54,7 @@
       "dosageFormId": "capsule",
       "brand": "淨痢止瀉",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -69,7 +69,7 @@
       "dosageFormId": "tablet",
       "brand": "便通樂",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -84,7 +84,7 @@
       "dosageFormId": "granules",
       "brand": "New Saclon Plus",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -99,7 +99,7 @@
       "dosageFormId": "tablet",
       "brand": "克潰精錠 α",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -114,7 +114,7 @@
       "dosageFormId": "oral-suspension",
       "brand": "舒達胃",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -129,7 +129,7 @@
       "dosageFormId": "tablet",
       "brand": "便通便 Pantonpan",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -144,7 +144,7 @@
       "dosageFormId": "enteric-coated-tablet",
       "brand": "必胃康",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -159,7 +159,7 @@
       "dosageFormId": "tablet",
       "brand": "暮帝納斯 Boterasu",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -174,7 +174,7 @@
       "dosageFormId": "tablet",
       "brand": "大正止瀉藥錠",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -189,7 +189,7 @@
       "dosageFormId": "powder",
       "brand": "舒腹寧易 SmectaGo",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -204,7 +204,7 @@
       "dosageFormId": "capsule",
       "brand": "痢舒能膠囊",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,

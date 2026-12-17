@@ -84,7 +84,7 @@
       "dosageFormId": "cream",
       "brand": "吉舒乳膏",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,

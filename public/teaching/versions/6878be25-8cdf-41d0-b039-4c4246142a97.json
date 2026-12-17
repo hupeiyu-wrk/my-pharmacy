@@ -9,7 +9,7 @@
       "dosageFormId": "topical-solution",
       "brand": "撒隆巴斯噴劑",
       "template": "bottle",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -24,7 +24,7 @@
       "dosageFormId": "transdermal-patch",
       "brand": "撒隆巴斯貼布",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -39,7 +39,7 @@
       "dosageFormId": "transdermal-patch",
       "brand": "非炎酸痛水性貼布",
       "template": "pouch",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -54,7 +54,7 @@
       "dosageFormId": "gel",
       "brand": "非炎 Voren-G",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -69,7 +69,7 @@
       "dosageFormId": "transdermal-patch",
       "brand": "普拿疼肌立水性酸痛藥布",
       "template": "pouch",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -84,7 +84,7 @@
       "dosageFormId": "transdermal-patch",
       "brand": "Flurbi Pap 40",
       "template": "pouch",
-      "classification": null,
+      "classification": "RX",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -99,7 +99,7 @@
       "dosageFormId": "transdermal-patch",
       "brand": "痛得貼藥膠布",
       "template": "pouch",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -114,7 +114,7 @@
       "dosageFormId": "transdermal-patch",
       "brand": "切痛寧藥膠布",
       "template": "pouch",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -159,7 +159,7 @@
       "dosageFormId": "topical-solution",
       "brand": "按摩樂外用液劑",
       "template": "bottle",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,

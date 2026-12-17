@@ -9,7 +9,7 @@
       "dosageFormId": "tablet",
       "brand": "斯斯解痛加強錠",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -39,7 +39,7 @@
       "dosageFormId": "tablet",
       "brand": "普拿疼速效",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -69,7 +69,7 @@
       "dosageFormId": "capsule",
       "brand": "理冒伊普",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -84,7 +84,7 @@
       "dosageFormId": "granules",
       "brand": "改源 IB 止痛",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,

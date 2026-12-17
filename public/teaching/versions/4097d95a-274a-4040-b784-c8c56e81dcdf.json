@@ -16,7 +16,7 @@
         "y": 0.5,
         "zoom": 1
       },
-      "classification": null
+      "classification": "OTC"
     },
     {
       "genericName": "Cetirizine hydrochloride",
@@ -31,7 +31,7 @@
         "y": 0.5,
         "zoom": 1
       },
-      "classification": null
+      "classification": "OTC"
     },
     {
       "genericName": "Chlorpheniramine maleate / Lidocaine HCl / Methyl salicylate / DL-Menthol / DL-Camphor",
@@ -46,7 +46,7 @@
         "y": 0.5,
         "zoom": 1
       },
-      "classification": null
+      "classification": "OTC"
     },
     {
       "genericName": "Diphenhydramine hydrochloride",
@@ -61,7 +61,7 @@
         "y": 0.5,
         "zoom": 1
       },
-      "classification": null
+      "classification": "OTC"
     },
     {
       "genericName": "Loratadine",
@@ -76,7 +76,7 @@
         "y": 0.5,
         "zoom": 1
       },
-      "classification": null
+      "classification": "OTC"
     },
     {
       "genericName": "Fexofenadine hydrochloride",
@@ -91,7 +91,7 @@
         "y": 0.5,
         "zoom": 1
       },
-      "classification": null
+      "classification": "OTC"
     },
     {
       "genericName": "Fluticasone propionate",
@@ -106,7 +106,7 @@
         "y": 0.5,
         "zoom": 1
       },
-      "classification": null
+      "classification": "OTC"
     },
     {
       "genericName": "Econazole nitrate / Triamcinolone acetonide",
@@ -121,7 +121,7 @@
         "y": 0.5,
         "zoom": 1
       },
-      "classification": null
+      "classification": "OTC"
     },
     {
       "genericName": "Sodium chloride",
@@ -151,7 +151,7 @@
         "y": 0.5,
         "zoom": 1
       },
-      "classification": null
+      "classification": "RX"
     },
     {
       "genericName": "Mometasone furoate",
@@ -166,7 +166,7 @@
         "y": 0.5,
         "zoom": 1
       },
-      "classification": null
+      "classification": "OTC"
     },
     {
       "genericName": "Xylometazoline HCl",
@@ -181,7 +181,7 @@
         "y": 0.5,
         "zoom": 1
       },
-      "classification": null
+      "classification": "OTC"
     }
   ]
 }

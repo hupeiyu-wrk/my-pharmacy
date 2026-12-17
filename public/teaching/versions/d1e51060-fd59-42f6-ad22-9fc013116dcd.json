@@ -9,7 +9,7 @@
       "dosageFormId": "gel",
       "brand": "雅若凝膠",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -24,7 +24,7 @@
       "dosageFormId": "cream",
       "brand": "喜多愛膚乳膏",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -39,7 +39,7 @@
       "dosageFormId": "cream",
       "brand": "愛潔膚乳膏",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -84,7 +84,7 @@
       "dosageFormId": "ointment",
       "brand": "新黴素軟膏",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -99,7 +99,7 @@
       "dosageFormId": "ointment",
       "brand": "利膚外傷軟膏",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -114,7 +114,7 @@
       "dosageFormId": "ointment",
       "brand": "使皮新 Spersin",
       "template": "box",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -129,7 +129,7 @@
       "dosageFormId": "ointment",
       "brand": "曼秀雷敦軟膏",
       "template": "bottle",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -144,7 +144,7 @@
       "dosageFormId": "topical-solution",
       "brand": "全碘",
       "template": "bottle",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -159,7 +159,7 @@
       "dosageFormId": "topical-solution",
       "brand": "雙氧水",
       "template": "bottle",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
@@ -174,7 +174,7 @@
       "dosageFormId": "topical-solution",
       "brand": "沖洗用食鹽水",
       "template": "pouch",
-      "classification": null,
+      "classification": "OTC",
       "crop": {
         "mode": "contain",
         "x": 0.5,
